@@ -1,0 +1,17 @@
+{
+ "name": "Kraftjournal",
+ "short_name": "Kraftjournal",
+ "lang": "de",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#f2f5f3",
+ "theme_color": "#123b30",
+ "icons": [
+  {
+   "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0BAMAAADP4xsBAAAAElBMVEXa7bBggGETOzASOzASOy8IMijwVeFTAAACFklEQVR42u3av04bQRAG8G8wkWjOrCNo0sQyBQ1gIqeNFNJCEXjNSIEHiOQH4I+N5TI4tmhJfBfa+DbFHTRhZz2QI0F806ylm/1pvN5Z3Z0sHVQVCyBNmjRp0qRJkyZNmjRp0qRJkyZN+snRi6ELPgUgTp2s5wTp6w6A2USl9ZwQ7Tc+AVita2WXOVupba2vuwBw1VaLLnKWA5drr+4uaL0HALjyS+GiIzmhqn0xpOqvqOewZf5lN04BNIzKnXP+oKdrDrgwyh0Ap40I7de+psDbi9cG2XdOUsiHntPpn8vfAHzZ9wa6djwG8Pl9pv+M0gUAP7CsRzIGgFz0HeI3inFiocvFG6RzbT7LeoSS2Y2k73WzcLuf/DS6n4307Zdp/fWqZ71yHMVbZdY30fm4HEfx6m5yuflIk35iJ9+LvcNi/KjM/VXm7B6ZjqebD6cK3X7Yoao83nnukGdM++poqYAu7+xNz0kyFy2XRYskFnpYTH3n9KqTHQB42TTduu8DwMok0ugyPOhjYfusbaDz4UEftc0YjWTQgj9zprVOBi3k5y5GS30Eadg2n9R/ZHDxk08a9n0mcDxDHkq7CuhsDrrMaRqPp6LhZVOx5bKp5kjgX4i+2QWwkqtvJ/WcEI3sDYDvmbqaek6QrvBN8DxNqeewG0mTJk2aNGnSpEmTJk36sejFaXV0qzL6Pq+DGAwGg8Fg/G/xG/IRhrF9pYA1AAAAAElFTkSuQmCC",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

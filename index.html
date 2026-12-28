@@ -1,0 +1,396 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Kraftjournal</title>
+<meta name="robots" content="noindex"><meta name="theme-color" content="#123b30"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Kraftjournal">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0BAMAAADP4xsBAAAAElBMVEXa7bBggGETOzASOzASOy8IMijwVeFTAAACFklEQVR42u3av04bQRAG8G8wkWjOrCNo0sQyBQ1gIqeNFNJCEXjNSIEHiOQH4I+N5TI4tmhJfBfa+DbFHTRhZz2QI0F806ylm/1pvN5Z3Z0sHVQVCyBNmjRp0qRJkyZNmjRp0qRJkyZN+snRi6ELPgUgTp2s5wTp6w6A2USl9ZwQ7Tc+AVita2WXOVupba2vuwBw1VaLLnKWA5drr+4uaL0HALjyS+GiIzmhqn0xpOqvqOewZf5lN04BNIzKnXP+oKdrDrgwyh0Ap40I7de+psDbi9cG2XdOUsiHntPpn8vfAHzZ9wa6djwG8Pl9pv+M0gUAP7CsRzIGgFz0HeI3inFiocvFG6RzbT7LeoSS2Y2k73WzcLuf/DS6n4307Zdp/fWqZ71yHMVbZdY30fm4HEfx6m5yuflIk35iJ9+LvcNi/KjM/VXm7B6ZjqebD6cK3X7Yoao83nnukGdM++poqYAu7+xNz0kyFy2XRYskFnpYTH3n9KqTHQB42TTduu8DwMok0ugyPOhjYfusbaDz4UEftc0YjWTQgj9zprVOBi3k5y5GS30Eadg2n9R/ZHDxk08a9n0mcDxDHkq7CuhsDrrMaRqPp6LhZVOx5bKp5kjgX4i+2QWwkqtvJ/WcEI3sDYDvmbqaek6QrvBN8DxNqeewG0mTJk2aNGnSpEmTJk36sejFaXV0qzL6Pq+DGAwGg8Fg/G/xG/IRhrF9pYA1AAAAAElFTkSuQmCC">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f3;color:#19352b;font:16px/1.5 "Inter",system-ui,sans-serif}main{max-width:760px;margin:auto;padding:20px}header{background:#123b30;color:white;padding:28px;border-radius:22px;border-bottom:6px solid #bcdf70}h1{font-size:clamp(38px,8vw,64px);letter-spacing:-.06em;margin:0}header p{margin:0;color:#dce7dc}nav,form,.buttons{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}button,input,select{font:inherit;border:1px solid #aebfb4;border-radius:10px;padding:10px;color:inherit;background:white}button{cursor:pointer;font-weight:650}button[aria-pressed=true],button.save{background:#205540;color:white}article,details{background:white;border:1px solid #d5dfd8;border-radius:16px;padding:18px;margin:12px 0}h2,h3,p{margin:0 0 8px}small,label{font-size:14px}form{align-items:end}label{flex:1;min-width:76px}input,select{width:100%;display:block;margin-top:3px}summary{cursor:pointer;font-weight:bold}pre{white-space:pre-wrap;font:inherit}.tip{color:#345d43;background:#eff5e9;padding:9px;border-radius:8px}footer{margin:22px 0}a{color:inherit}
+main{max-width:660px;padding:14px}header{padding:18px 22px}h1{font-size:34px}nav button{flex:1}
+article{padding:0;overflow:hidden;margin:9px 0}
+.pick{width:100%;display:flex;align-items:center;text-align:left;gap:12px;border:0;padding:10px}
+.pick span{flex:1}.pick small{display:block;color:#476357;font-weight:450}
+.pick b{font-size:24px;color:#22674d;padding-right:6px}
+svg{width:70px;height:64px;background:#edf3ee;border-radius:12px;flex:none}
+.panel{padding:12px;border-top:1px solid #dae5dc}
+form{margin:8px 0}input,select{font-size:16px;min-height:46px}.save{width:100%}
+h2{font-size:20px}.done{background:#e5f4ce;color:#184d35;border-radius:6px;padding:2px 6px;display:inline-block;font-size:13px}
+#history article{padding:16px}footer{font-size:14px}.pick[aria-expanded=true]{background:#f6faf3}
+.device{width:72px;height:84px;object-fit:cover;border-radius:10px;flex:none}.pick em{display:block;font:normal 14px/1.4 system-ui;color:#426052}.pick svg{width:clamp(74px,21vw,96px);height:auto;aspect-ratio:1;background:#eef4ef}.pick span{min-width:0;overflow-wrap:anywhere}
+nav button{padding:10px 6px}body{padding-top:env(safe-area-inset-top);-webkit-text-size-adjust:100%}[hidden]{display:none!important}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #ce510d;outline-offset:2px}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:8px}.tools input,.tools select{margin:0;min-width:0}
+#notice{margin:10px 2px;font-size:14px}#grid article{display:flex;gap:12px;align-items:center;padding:10px}#grid svg{width:84px;height:84px}
+#grid article div{flex:1;min-width:0;overflow-wrap:anywhere}#grid label{display:flex;align-items:center;gap:8px;min-height:44px;font-size:15px}
+#grid input{width:22px;height:22px;min-height:0;margin:0;accent-color:#17644b}
+#backup .buttons button{flex:1}textarea{width:100%;min-height:110px;font:16px/1.4 inherit;border:1px solid #aebfb4;border-radius:10px;padding:10px;margin:6px 0}
+</style></head><body>
+<main><header><p>McFit · Freies Training</p><h1>Kraftjournal</h1></header>
+<nav><button aria-pressed="true" id="training">Training</button><button aria-pressed="false" id="past">Verlauf</button><button aria-pressed="false" id="choose">Geräte</button></nav>
+<section id="list"></section><section id="history" hidden></section>
+<section id="devices" hidden><h2>Geräteauswahl</h2><p>„Im Journal“ bestimmt deine Trainingsliste. „In Göttingen“ merkt vor, was im Studio steht.</p>
+<div class="tools"><input type="search" id="search" placeholder="Gerät suchen" aria-label="Gerät suchen"><select id="filter" aria-label="Ansicht"><option value="all">Alle Geräte</option><option value="journal">Im Journal</option><option value="studio">In Göttingen</option><option value="more">Nur im Studio</option></select></div>
+<p id="notice" role="status"></p><div id="grid"></div></section>
+<details id="backup"><summary>Sichern und übernehmen</summary>
+<p>Deine Sätze liegen nur auf diesem Gerät. Speichere ab und zu eine Sicherung, zum Beispiel in iCloud Drive.</p>
+<div class="buttons"><button id="save" class="savebtn">Sicherung speichern</button><button id="load">Datei einlesen</button></div><input type="file" id="file" accept=".json,.txt,application/json,text/plain" hidden>
+<p>Aus der alten App: Datei „Kraftjournal.txt“ einlesen oder ihren Text hier einfügen. Doppelte Sätze werden übersprungen.</p>
+<textarea id="paste" aria-label="Protokolltext einfügen"></textarea><button id="pasteload">Text übernehmen</button><p id="backupnote" role="status"></p></details>
+</main>
+<script>
+const catalog = [["Abduktionsmaschine", null], ["Adduktionsmaschine", null], ["Bankdr\u00fccken", null], ["Bankdr\u00fcckmaschine liegend dual", null], ["Bankdr\u00fcckmaschine sitzend dual", null], ["Bauchmuskelbank", null], ["Bauchmuskelmaschine", null], ["Bauchmuskelmaschine Ab Swing", null], ["Bauchmuskelmaschine Crunch liegend", null], ["Beinbeuger liegend", null], ["Beinbeuger liegend mit Scheiben", null], ["Beinbeuger sitzend", null], ["Beinbeuger stehend", null], ["Beinbeuger stehend mit Polster", null], ["Beinhebestation", null], ["Beinpresse 45\u00b0 Pivot", null], ["Beinpresse 45\u00b0", null], ["Beinpresse liegend", null], ["Beinpresse sitzend", null], ["Beinpresse sitzend dual", null], ["Beinstrecker sitzend", null], ["Beinstrecker mit Scheiben", null], ["Belt Squat", null], ["Bizepsmaschine", null], ["Bizepsmaschine mit Scheiben", null], ["Bizepsmaschine dual", null], ["Bizepsmaschine \u00dcberkopf", null], ["Brustpresse sitzend", null], ["Butterfly Reverse dual", null], ["Butterfly dual", null], ["Butterfly mit Griffen", null], ["Butterfly mit Pads", null], ["Butterfly Reverse mit Griffen", null], ["Crossover Brustmaschine", null], ["Crossover Brustmaschine dual", null], ["Dip-Barren", null], ["Dipmaschine sitzend", null], ["Donkey Calf Wadenmaschine", null], ["Gluteus Kick kniend mit Scheiben", null], ["Gluteus Kick kniend", null], ["Gluteus Kick stehend", null], ["Hackenschmidt Beinpresse", null], ["High Row dual", null], ["H\u00fcftstrecker", null], ["Innere Brustpresse", null], ["Innere Brustpresse liegend dual", null], ["Inverser Beinbeuger", null], ["Kabelzug Bizepscurl \u00fcber Kopf", null], ["Kabelzug Chest Press stehend", null], ["Kabelzug Fliegende Schr\u00e4gbank", null], ["Kabelzug Fliegende stehend", null], ["Kabelzug Reverse Butterfly", null], ["Kabelzug Wood Chop", null], ["Kickmaschine", null], ["Klappsitz Bauchmaschine liegend", null], ["Klappsitz liegend mit Scheiben", null], ["Klappsitz Bauchmaschine sitzend", null], ["Klappsitz sitzend mit Gewichtsblock", null], ["Kniebeugemaschine", null], ["Kreuzheben Doppelgriff dual", null], ["Kreuzheben Drehgriffe dual", null], ["Latzugstation mit Polster", null], ["Low Row dual", null], ["Nackendr\u00fcckmaschine sitzend", null], ["Negativbankdr\u00fccken", null], ["Negativbankdr\u00fccken dual", null], ["Pendelkniebeuge", null], ["Reverse Hyper Extensions", null], ["Roman Chair", null], ["Ruderger\u00e4t T-Bar", null], ["Rudermaschine sitzend dual", null], ["Rudermaschine mit Brustpolster", null], ["Rudermaschine stehend dual", null], ["Ruderzugstation", null], ["Rumpfrotation", null], ["R\u00fcckenstrecker 45\u00b0", null], ["R\u00fcckenstreckermaschine", null], ["R\u00fcckenstrecker mit verstellbarer Fu\u00dfplatte", null], ["R\u00fcckenzugmaschine", null], ["R\u00fcckenzugmaschine dual", null], ["Schienengef\u00fchrte Gluteusmaschine", null], ["Schr\u00e4gbankdr\u00fccken", null], ["Schr\u00e4gbankdr\u00fcckmaschine dual", null], ["Schr\u00e4gbankmaschine sitzend", null], ["Schulterdr\u00fccken dual", null], ["Schulterpressmaschine", null], ["Scott Curler sitzend", null], ["Seitheben dual ohne Armpolster", null], ["Seitheben ohne Armpolster", null], ["Sissy Squat", null], ["Squats Multipresse", null], ["Abduktion stehend", null], ["Trizeps Dip sitzend dual", null], ["Trizepsmaschine horizontal", null], ["Trizepsmaschine \u00dcberkopf", null], ["Vertikale Beinpresse", null], ["Viking Press", null], ["Wadenmaschine sitzend", null], ["Wadenmaschine stehend", null], ["Wadenmaschine stehend 55\u00b0", null], ["Wadenpresse sitzend", null], ["\u00dcberzugmaschine", null], ["\u00dcberzugmaschine mit Ellenbogenpolstern", null]];
+catalog.push(['Seitheber mit Armpolstern',null]);
+catalog.push(['Überzugmaschine mit V-Griff (Pullover)',null]);
+
+const exercises=[['Horizontale Beinpresse',125],['Beinbeuger liegend',55],['Brustpresse',35],['Rückenzugmaschine',90],['Rudern',40],['Beinstrecker mit Scheiben',2,'Scheiben je Seite'],['Bizeps',35],['Schenkel innen',55],['Schenkel außen',45],['Überzugmaschine mit V-Griff (Pullover)',35],['Dips am Turm',85,'kg Gegengewicht'],['Seitheber mit Armpolstern',22.5],['Rückenstrecker 45°',0,'kg Zusatzlast'],['Beinheben am Boden mit Gewicht','','kg Zusatzgewicht'],['Butterfly mit Griffen',''],['Butterfly Reverse mit Griffen',''],['Wadenheben stehend','']];
+const muscles = ['Oberschenkel & Gesäß','Oberschenkelrückseite','Brust & Trizeps','Breiter Rücken & Bizeps','Mittlerer Rücken & Bizeps','','Bizeps','Adduktoren','Abduktoren','Breiter Rücken & Brust','Trizeps & Brust','Seitliche Schulter','Unterer Rücken & Gesäß','Bauch & Hüftbeuger','Brust','Hintere Schulter & oberer Rücken','Waden · Zuordnung vorläufig'];
+// The paths describe frame, pads, head position, torso, limbs and direction of motion.
+const seated = 'M48 51L35 60V78H29M48 51L61 60V78H67';
+const inward = 'M8 44H30L24 38M30 44L24 50M88 44H66L72 38M66 44L72 50';
+const outward = 'M30 44H8L14 38M8 44L14 50M66 44H88L82 38M88 44L82 50';
+const hip = ['M23 85H73M48 84V57M48 57L24 71M48 57L72 71','M36 58H60M24 59V69M72 59V69',48,15,'M48 28V51','M38 30L34 44L39 49M58 30L62 44L57 49M48 51L31 63V78H25M48 51L65 63V78H71'];
+const fly = ['M18 85H78M48 85V8M29 8H67M31 8L12 21V32M65 8L84 21V32','M35 58H61M12 26V37M84 26V37',48,19,'M48 32V51',seated+'M40 32L26 35L12 30M56 32L70 35L84 30'];
+const poses = {
+ 0:['M9 81H88M17 71H84M26 71V81M77 71V81M80 47V71','M12 32L23 63H42M78 32V56',21,22,'M24 35L32 56','M27 37L36 51L44 55M32 56L53 36L71 49V39','M50 22H76L69 15M76 22L69 29'],
+ 1:['M7 81H88M22 81V60L49 52L69 59V81M69 59L83 28','M15 57L48 48L68 55M77 25L86 29',14,41,'M27 45L48 40','M28 45L31 64L16 68M48 40L67 47L77 24L72 19','M66 31Q65 17 51 15L56 23M51 15L60 10'],
+ 2:['M9 85H87M19 85V17M36 85V60M52 81L76 35M65 80H83','M24 30V59H48M75 30V44',34,17,'M34 30V53','M34 53L57 56L64 76H73M35 32L51 41L74 35','M54 19H81L74 12M81 19L74 26'],
+ 3:['M22 85H74M48 85V9M27 9H69M28 9L12 17M68 9L84 17','M35 58H61M10 17H22M74 17H86M31 52H39M57 52H65',48,21,'M48 34V51',seated+'M40 35L25 39L17 18M56 35L71 39L79 18','M10 33V55L5 49M10 55L16 49M86 33V55L80 49M86 55L91 49'],
+ 4:['M8 83H88M12 82V15H22V82M22 41H42M68 83V59','M56 61H79M34 64L29 76M41 35V46',68,19,'M66 32L65 54','M65 54L48 52L34 70M64 34L56 44L41 40','M30 25H52L46 19M52 25L46 31'],
+ 6:['M12 84H84M27 84V58M52 84V46L74 57','M16 60H39M41 39L60 52',26,19,'M30 31L27 53','M27 53L46 61L44 78H52M33 31L56 43L68 23','M82 42Q85 24 74 16L84 17M74 16L75 26'],
+ 7:[...hip,inward],8:[...hip,outward],
+ 9:['M8 85H85M12 85V20H21M44 85V64M18 82L36 58','M19 33L38 64H57M37 9L44 13L51 9',31,30,'M38 42L47 57','M47 57L66 61L72 79H81M38 42L37 26L44 13','M58 12C81 19 83 40 62 49L66 39M62 49L73 51'],
+ 10:['M10 85H86M17 85V10H79V85M17 48H30M79 48H66M48 85V72','M21 48H30M66 48H75M34 73H62',48,16,'M48 29V50','M40 30L26 34L26 47M56 30L70 34V47M48 50L37 65L52 67M48 50L59 65L45 67','M8 43V19L3 25M8 19L13 25M88 43V19L83 25M88 19L93 25'],
+ 11:['M22 85H74M48 85V58M24 41L37 56M72 41L59 56','M35 58H61M17 39L28 43M68 43L79 39',48,17,'M48 30V51',seated+'M40 30L24 35L17 49M56 30L72 35L79 49','M14 33Q10 19 24 13L15 12M24 13L21 22M82 33Q86 19 72 13L81 12M72 13L75 22'],
+ 12:['M9 84H85M17 84L51 50M67 84L39 62M10 71L22 83','M40 55L51 44M15 63L22 60',77,20,'M66 30L48 44','M48 44L32 59L18 73M65 30L67 44L55 39','M80 59Q84 47 79 36L76 45M79 36L87 41'],
+ 13:['M7 77H89','M12 73H68M69 24L78 29',15,60,'M28 63H47','M28 62L34 68H51M47 63L61 44L74 22L69 17','M84 60Q86 46 80 38L78 47M80 38L89 41'],
+ 14:[...fly,inward],15:[...fly,outward],
+ 16:['M10 86H86M19 86V11H33M19 23H48M46 85V77H67V85','M38 23H57M46 78H65',52,13,'M48 27V48','M48 48L50 61L47 71L58 75M49 29L61 39L61 23','M76 65V35L69 42M76 35L83 42']
+};
+function picture(i){
+ if(i>=100) i=families[i-100];
+ const [frame,pads,x,y,body,limbs,arrow]=poses[i];
+ const path=(d,color,width)=>'<path d="'+d+'" stroke="'+color+'" stroke-width="'+width+'"/>';
+ return '<svg aria-hidden="true" viewBox="0 0 96 96" fill="none" stroke-linecap="round" stroke-linejoin="round">'+
+  path(frame,'#829a93',4)+path(pads,'#193d35',7)+path(limbs,'#116a58',6)+path(body,'#116a58',14)+
+  '<circle cx="'+x+'" cy="'+y+'" r="7" fill="#103f35" stroke="#eef4ef" stroke-width="1.5"/>'+
+  path(arrow,'#ce510d',3.6)+'</svg>';
+}
+// Related machine variants share a movement symbol. The adjacent sketch shows the model.
+poses.bench=['M9 83H84M16 83V30M33 83V65M62 83V65','M12 66H65M18 22H53M23 16V28M48 16V28',18,54,'M31 56H51','M51 56L69 56L78 78H85M34 55L40 39L36 22','M65 45V16L58 23M65 16L72 23'];
+poses.squat=['M12 84H84M16 83V12M80 83V12','M21 31H74M26 24V38M69 24V38',45,18,'M44 32L35 53','M35 53L59 56L49 78H61M45 34L56 42L61 30','M84 67V43L78 49M84 43L90 49'];
+poses.crunch=['M10 82H85M26 82V62M64 82V62','M15 64H67M73 40H84',28,30,'M30 43L48 57','M48 57L60 34L81 35M32 43L43 31L34 26','M10 44Q6 21 29 14L21 11M29 14L24 22'];
+poses.extend=['M9 84H86M26 84V60M54 60L71 73','M18 30L23 60H55M66 74H76',30,18,'M31 31L34 53','M34 53L55 53L73 68H80M31 33L41 49','M81 61Q91 47 78 35L79 44M78 35L87 37'];
+poses.press=[...poses[3].slice(0,6),'M10 55V33L5 39M10 33L16 39M86 55V33L80 39M86 33L91 39'];
+poses.incline=['M10 84H87M24 83L74 33M41 83L82 42','M12 54L30 73L45 59M61 21L83 43',17,39,'M24 51L34 63','M34 63L41 35L62 36L69 43M24 50L35 48','M32 31L52 11H43M52 11V20'];
+const families=[
+ [8,1,'bench','bench',2,'crunch','crunch','crunch','crunch',1],
+ [1,1,1,1,13,'incline','incline',0,0,0],
+ ['extend','extend','squat',6,6,6,6,2,15,14],
+ [14,14,15,14,14,10,10,16,12,12],
+ [12,'incline',4,12,2,'bench',1,6,2,14],
+ [14,15,'crunch',12,'crunch','crunch','crunch','crunch','squat',12],
+ [12,3,4,'press','bench','bench','squat',12,12,4],
+ [4,4,4,4,'crunch',12,12,12,3,3],
+ [12,'bench','bench',2,'press','press',6,11,11,'squat'],
+ ['squat',8,10,9,9,'incline','press',16,16,16],
+ [0,9,9]
+].flat();
+
+
+const original=[0,1,2,14,15,3,4,13,6,7,8,9,10,11,12,16];
+const existing={0:8,1:7,9:1,18:0,23:6,27:2,30:14,32:15,71:4,75:12,78:3,98:16,104:9,103:11,105:10,106:13};
+catalog.push([exercises[10][0],null],[exercises[13][0],null]);
+const exerciseId=id=>existing[id]??100+id;
+const catalogId=i=>i>=100?i-100:Number(Object.keys(existing).find(id=>existing[id]===i));
+const choiceKey='kraft-auswahl';
+const defaults={studio:[0,1,2,5,6,9,16,18,23,27,30,32,36,48,50,51,52,68,71,75,78,81,83,103,104,106,92],journal:[18,9,27,30,32,78,71,106,23,1,0,104,103,75,5,92]};
+const ids=a=>Array.isArray(a)?[...new Set(a)].filter(id=>Number.isInteger(id)&&catalog[id]):null;
+function preferences(){
+ let saved={};
+ try{saved=JSON.parse(localStorage.getItem(choiceKey))||{}}catch{}
+ return {journal:ids(saved.journal)??[...defaults.journal],studio:ids(saved.studio)??[...defaults.studio]};
+}
+function setChoice(field,id,checked){
+ const p=preferences();
+ p[field]=p[field].filter(x=>x!==id);
+ if(checked) p[field].push(id);
+ localStorage.setItem(choiceKey,JSON.stringify(p));
+}
+
+const list = document.querySelector('#list');
+const historyView = document.querySelector('#history');
+const training = document.querySelector('#training');
+const past = document.querySelector('#past');
+const key = 'kraft-saetze';
+const dateOf = now => now.toLocaleDateString('sv-SE');
+const formatDate = date => date.split('-').reverse().join('.');
+const unit = i => exercises[i][2] || 'kg';
+function describe(x){
+ return (x.time ? x.time+' Uhr · ' : '') + Number(x.load).toLocaleString('de-DE')+' '+unit(x.i)+' × '+Number(x.reps)+' · Reserve '+Number(x.rir);
+}
+function read(){
+ return JSON.parse(localStorage.getItem(key) || '[]');
+}
+function change(update){
+ try {
+  const next = update(read());
+  localStorage.setItem(key,JSON.stringify(next));
+  return true;
+ } catch {
+  alert('Speichern fehlgeschlagen. Prüfe den Browserspeicher.');
+  return false;
+ }
+}
+const groups={2:'Brust & Trizeps',5:'Bauch',6:'Bauch',16:'Beine & Gesäß',36:'Trizeps & Brust',48:'Brust & Trizeps',50:'Brust',51:'Hintere Schulter',52:'Rumpf',68:'Rücken & Gesäß',81:'Obere Brust',83:'Obere Brust',101:'Breiter Rücken & Brust',102:'Breiter Rücken & Brust'};
+catalog.forEach(([name],id)=>{
+ exercises[100+id]=[name,[5,68].includes(id)?0:'',[5,68].includes(id)?'kg Zusatzgewicht':'kg'];
+ muscles[100+id]=groups[id]||'';
+});
+let activeExercises=original;
+let day;
+function showList(){
+ day = dateOf(new Date());
+ list.innerHTML = '<h2>Training am '+formatDate(day)+'</h2>';
+ activeExercises.forEach(i=>{
+  const [name,start] = exercises[i];
+  const card = document.createElement('article');
+  card.innerHTML = '<button class="pick" aria-expanded="false">'+picture(i)+'<span>'+name+'<em>'+muscles[i]+'</em><small></small></span><b>+</b></button><div class="panel" hidden></div>';
+  list.append(card);
+  const pick = card.querySelector('button');
+  const panel = card.querySelector('.panel');
+  function refresh(message=''){
+   const records = read().filter(x=>x.i===i);
+   const sets = records.filter(x=>x.date===day);
+   const last = records.at(-1);
+   pick.querySelector('small').textContent = sets.length ? '✓ Heute · '+sets.length+(sets.length===1?' Satz':' Sätze') : last ? 'Zuletzt · '+last.load+' '+unit(i)+' × '+last.reps : 'Satz eintragen';
+   pick.querySelector('small').className = sets.length ? 'done' : '';
+   panel.innerHTML = '<div role="status">'+message+'</div><div class="sets"></div><strong>Satz '+(sets.length+1)+' · '+unit(i)+'</strong>'+
+    '<form><label>Gewicht<input name="load" inputmode="decimal" required pattern="[0-9]+([.,][0-9]+)?"></label><label>Wdh.<input name="reps" type="number" inputmode="numeric" min="1" required></label><label>Reserve<select name="rir">'+[0,1,2,3,4,5].map(n=>'<option>'+n+'</option>').join('')+'</select></label><button class="save">Satz speichern</button></form><small>Reserve = Wie viele Wiederholungen wären noch möglich gewesen?</small>';
+   const form = panel.querySelector('form');
+   form.elements.load.value = String(last?.load ?? start).replace('.',',');
+   form.elements.rir.value = last?.rir ?? 2;
+
+   sets.forEach((set,index)=>{
+    const row = document.createElement('p');
+    row.textContent = (index+1)+'. '+describe(set);
+    panel.querySelector('.sets').append(row);
+   });
+   form.onsubmit = event=>{
+    event.preventDefault();
+    const now = new Date();
+    const entry = {i,date:dateOf(now),time:now.toTimeString().slice(0,5),load:Number(form.elements.load.value.replace(',','.')),reps:Number(form.elements.reps.value),rir:Number(form.elements.rir.value)};
+    if(!Number.isFinite(entry.load)) return;
+    if(change(logs=>logs.concat(entry))){
+     if(day!==entry.date) showList();
+     else refresh('✓ Satz gespeichert');
+    }
+   };
+   if(sets.length){
+    const undo=document.createElement('button');
+    undo.textContent='Letzten Satz zurücknehmen';
+    undo.onclick=()=>{
+     if(change(logs=>{
+      const index=logs.map(x=>x.i===i && x.date===day).lastIndexOf(true);
+      if(index>=0) logs.splice(index,1);
+      return logs;
+     })) refresh();
+    };
+    panel.append(document.createElement('br'),undo);
+   }
+  }
+  const move=document.createElement('button');
+  move.textContent='Zurück in die Auswahl';
+  move.style.cssText='display:block;margin:12px auto;font-size:14px';
+  move.onclick=async()=>{
+   move.disabled=true;
+   try{
+    setChoice('journal',catalogId(i),false);
+    activeExercises=activeExercises.filter(id=>id!==i);
+    card.remove();
+   }catch{
+    move.disabled=false;
+    move.textContent='Verschieben fehlgeschlagen · Erneut versuchen';
+   }
+  };
+  card.append(move);
+  move.hidden=true;
+  move.style.display='none';
+  pick.onclick=()=>{
+   panel.hidden=!panel.hidden;
+   move.hidden=panel.hidden;
+   move.style.display=panel.hidden?'none':'block';
+   pick.setAttribute('aria-expanded',String(!panel.hidden));
+   pick.querySelector('b').textContent=panel.hidden?'+':'−';
+  };
+  refresh();
+ });
+
+}
+function showHistory(){
+ const logs=read();
+ historyView.innerHTML='<button>Protokoll herunterladen</button>';
+ if(!logs.length) historyView.innerHTML='<p>Noch keine Sätze gespeichert.</p>';
+ const line=x=>exercises[x.i][0]+' · '+describe(x);
+ for(const date of [...new Set(logs.map(x=>x.date))].sort().reverse()){
+  const card=document.createElement('article');
+  const title=document.createElement('h2');
+  title.textContent=formatDate(date);
+  card.append(title);
+  for(const entry of logs.filter(x=>x.date===date)){
+   const row=document.createElement('p');
+   row.textContent=line(entry);
+   card.append(row);
+  }
+  historyView.append(card);
+ }
+ if(logs.length) historyView.querySelector('button').onclick=()=>saveFile('Kraftjournal.txt',logs.map(x=>x.date+' · '+line(x)).join('\n'),'text/plain');
+}
+const devicesView=document.querySelector('#devices');
+const devicesTab=document.querySelector('#choose');
+let view='list';
+function switchView(next){
+ const before=view;
+ view=next;
+ list.hidden=next!=='list';
+ historyView.hidden=next!=='history';
+ devicesView.hidden=next!=='devices';
+ training.setAttribute('aria-pressed',String(next==='list'));
+ past.setAttribute('aria-pressed',String(next==='history'));
+ devicesTab.setAttribute('aria-pressed',String(next==='devices'));
+ if(next==='history') showHistory();
+ else if(next==='devices') showDevices();
+ else if(before==='devices') loadStudio();
+ else if(day!==dateOf(new Date())) showList();
+}
+training.onclick=()=>switchView('list');
+past.onclick=()=>switchView('history');
+devicesTab.onclick=()=>switchView('devices');
+document.addEventListener('visibilitychange',()=>{
+ if(!document.hidden && day!==dateOf(new Date())) showList();
+});
+function loadStudio(){
+ activeExercises=preferences().journal.map(exerciseId);
+ try{showList()}catch{list.textContent='Verlauf konnte nicht geladen werden.'}
+}
+
+
+async function saveFile(name,text,type){
+ const file=new File([text],name,{type});
+ if(matchMedia('(pointer:coarse)').matches && navigator.canShare?.({files:[file]})){
+  try{await navigator.share({files:[file]});return true}
+  catch(e){if(e.name==='AbortError') return false}
+ }
+ const link=document.createElement('a');
+ link.href=URL.createObjectURL(file);
+ link.download=name;
+ link.click();
+ setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+ return true;
+}
+const deviceGrid=document.querySelector('#grid');
+const search=document.querySelector('#search');
+const filter=document.querySelector('#filter');
+const notice=document.querySelector('#notice');
+function deviceStatus(p){notice.textContent=p.journal.length+' im Journal · '+p.studio.length+' in Göttingen'}
+function showDevices(){
+ const settings=preferences();
+ deviceStatus(settings);
+ deviceGrid.replaceChildren();
+ for(const id of new Set([...settings.journal,...settings.studio,...catalog.keys()])){
+  const name=catalog[id][0];
+  const inJ=settings.journal.includes(id), inS=settings.studio.includes(id);
+  if(filter.value==='journal'&&!inJ || filter.value==='studio'&&!inS || filter.value==='more'&&(!inS||inJ)) continue;
+  const i=exerciseId(id);
+  const words=[name,exercises[i]?.[0],id===103?'Seitheben mit Polster':''].join(' ').toLowerCase();
+  if(!words.includes(search.value.trim().toLowerCase())) continue;
+  const card=document.createElement('article');
+  card.innerHTML=picture(i);
+  const box=document.createElement('div');
+  box.append(Object.assign(document.createElement('strong'),{textContent:name}));
+  for(const [field,title] of [['journal','Im Journal'],['studio','In Göttingen']]){
+   const label=document.createElement('label');
+   const input=document.createElement('input');
+   input.type='checkbox';
+   input.checked=settings[field].includes(id);
+   input.setAttribute('aria-label',name+' · '+title);
+   input.onchange=()=>{
+    try{setChoice(field,id,input.checked);deviceStatus(preferences())}
+    catch{input.checked=!input.checked;notice.textContent='Speichern fehlgeschlagen.'}
+   };
+   label.append(input,title);
+   box.append(label);
+  }
+  card.append(box);
+  deviceGrid.append(card);
+ }
+ if(!deviceGrid.childElementCount) deviceGrid.textContent='Keine passenden Geräte';
+}
+search.oninput=filter.onchange=showDevices;
+
+const backupNote=document.querySelector('#backupnote');
+const number=s=>Number(String(s).replace(/\./g,'').replace(',','.'));
+function valid(x){
+ return x && Number.isInteger(x.i) && exercises[x.i] && /^\d{4}-\d\d-\d\d$/.test(x.date) && (x.time==null || /^\d\d:\d\d$/.test(x.time)) &&
+  [x.load,x.reps,x.rir].every(n=>typeof n==='number' && Number.isFinite(n) && n>=0);
+}
+function parseLog(text){
+ const label=i=>exercises[i][0]+'|'+unit(i);
+ const byName=new Map();
+ const order=[...original,...exercises.keys()];
+ order.forEach(i=>{if(exercises[i] && !byName.has(label(i))) byName.set(label(i),i)});
+ // exercises actually used in the journal win over same-named catalogue entries
+ preferences().journal.map(exerciseId).filter(i=>i>=100).forEach(i=>{if(!original.includes(byName.get(label(i)))) byName.set(label(i),i)});
+ const sets=[],bad=[];
+ for(const raw of text.split(/\r?\n/)){
+  const line=raw.replace(/^\uFEFF/,'').trim();
+  if(!line) continue;
+  const m=line.match(/^(\d{4}-\d\d-\d\d) · (.+?) · (?:(\d\d:\d\d) Uhr · )?([\d.,]+) (.+?) × (\d+) · Reserve (\d+)$/);
+  const i=m && byName.get(m[2]+'|'+m[5]);
+  if(i===undefined || i===null){bad.push(line);continue}
+  const x={i,date:m[1],load:number(m[4]),reps:Number(m[6]),rir:Number(m[7])};
+  if(m[3]) x.time=m[3];
+  valid(x)?sets.push(x):bad.push(line);
+ }
+ return {sets,bad};
+}
+const sameKey=x=>[x.date,x.time||'',x.i,x.load,x.reps,x.rir].join('|');
+function merge(now,incoming){
+ const have=new Map();
+ now.forEach(x=>have.set(sameKey(x),(have.get(sameKey(x))||0)+1));
+ const added=incoming.filter(x=>{const k=sameKey(x),n=have.get(k)||0;if(n){have.set(k,n-1);return false}return true});
+ const stamp=x=>x.date+' '+(x.time||'00:00');
+ return {all:now.concat(added).sort((a,b)=>stamp(a)<stamp(b)?-1:stamp(a)>stamp(b)?1:0),added:added.length};
+}
+function importText(text){
+ let sets,bad=[],choice;
+ if(text.trim().startsWith('{')){
+  let data;
+  try{data=JSON.parse(text)}catch{backupNote.textContent='Die Datei ist beschädigt. Es wurde nichts geändert.';return}
+  if(data.app!=='kraftjournal'||!Array.isArray(data.sets)){backupNote.textContent='Das ist keine Kraftjournal-Sicherung. Es wurde nichts geändert.';return}
+  sets=data.sets.filter(valid);
+  bad=data.sets.filter(x=>!valid(x)).map(x=>JSON.stringify(x));
+  choice=data.choice;
+ }else ({sets,bad}=parseLog(text));
+ if(!sets.length && !choice){backupNote.textContent='Keine Sätze erkannt. Es wurde nichts geändert.';return}
+ let added=0;
+ if(!change(now=>{const r=merge(now,sets);added=r.added;return r.all})) return;
+ if(choice){
+  const old=preferences();
+  localStorage.setItem(choiceKey,JSON.stringify({journal:ids(choice.journal)??old.journal,studio:ids(choice.studio)??old.studio}));
+ }
+ loadStudio();
+ if(view!=='list') switchView(view);
+ backupNote.textContent='✓ '+added+' neue Sätze übernommen'+(sets.length-added?', '+(sets.length-added)+' waren schon da':'')+'.'+(bad.length?' Nicht erkannt ('+bad.length+'): '+bad.slice(0,3).join(' / '):'');
+}
+document.querySelector('#save').onclick=async()=>{
+ const sets=read();
+ const ok=await saveFile('Kraftjournal-Sicherung-'+dateOf(new Date())+'.json',JSON.stringify({app:'kraftjournal',version:1,sets,choice:preferences()}),'application/json');
+ backupNote.textContent=ok?'Sicherung mit '+sets.length+' Sätzen erstellt.':'Sicherung abgebrochen.';
+};
+const fileInput=document.querySelector('#file');
+document.querySelector('#load').onclick=()=>fileInput.click();
+fileInput.onchange=async()=>{const f=fileInput.files[0];if(f) importText(await f.text());fileInput.value=''};
+document.querySelector('#pasteload').onclick=()=>{const t=document.querySelector('#paste');importText(t.value)};
+
+
+loadStudio();
+navigator.storage?.persist?.().catch(()=>{});
+if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script></body></html>

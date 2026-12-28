@@ -1,6 +1,6 @@
 <!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Kraftjournal</title>
 <meta name="robots" content="noindex"><meta name="theme-color" content="#123b30"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Kraftjournal">
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0BAMAAADP4xsBAAAAElBMVEXa7bBggGETOzASOzASOy8IMijwVeFTAAACFklEQVR42u3av04bQRAG8G8wkWjOrCNo0sQyBQ1gIqeNFNJCEXjNSIEHiOQH4I+N5TI4tmhJfBfa+DbFHTRhZz2QI0F806ylm/1pvN5Z3Z0sHVQVCyBNmjRp0qRJkyZNmjRp0qRJkyZN+snRi6ELPgUgTp2s5wTp6w6A2USl9ZwQ7Tc+AVita2WXOVupba2vuwBw1VaLLnKWA5drr+4uaL0HALjyS+GiIzmhqn0xpOqvqOewZf5lN04BNIzKnXP+oKdrDrgwyh0Ap40I7de+psDbi9cG2XdOUsiHntPpn8vfAHzZ9wa6djwG8Pl9pv+M0gUAP7CsRzIGgFz0HeI3inFiocvFG6RzbT7LeoSS2Y2k73WzcLuf/DS6n4307Zdp/fWqZ71yHMVbZdY30fm4HEfx6m5yuflIk35iJ9+LvcNi/KjM/VXm7B6ZjqebD6cK3X7Yoao83nnukGdM++poqYAu7+xNz0kyFy2XRYskFnpYTH3n9KqTHQB42TTduu8DwMok0ugyPOhjYfusbaDz4UEftc0YjWTQgj9zprVOBi3k5y5GS30Eadg2n9R/ZHDxk08a9n0mcDxDHkq7CuhsDrrMaRqPp6LhZVOx5bKp5kjgX4i+2QWwkqtvJ/WcEI3sDYDvmbqaek6QrvBN8DxNqeewG0mTJk2aNGnSpEmTJk36sejFaXV0qzL6Pq+DGAwGg8Fg/G/xG/IRhrF9pYA1AAAAAElFTkSuQmCC">
+<link rel="manifest" href="manifest.webmanifest">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f2f5f3;color:#19352b;font:16px/1.5 "Inter",system-ui,sans-serif}main{max-width:760px;margin:auto;padding:20px}header{background:#123b30;color:white;padding:28px;border-radius:22px;border-bottom:6px solid #bcdf70}h1{font-size:clamp(38px,8vw,64px);letter-spacing:-.06em;margin:0}header p{margin:0;color:#dce7dc}nav,form,.buttons{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}button,input,select{font:inherit;border:1px solid #aebfb4;border-radius:10px;padding:10px;color:inherit;background:white}button{cursor:pointer;font-weight:650}button[aria-pressed=true],button.save{background:#205540;color:white}article,details{background:white;border:1px solid #d5dfd8;border-radius:16px;padding:18px;margin:12px 0}h2,h3,p{margin:0 0 8px}small,label{font-size:14px}form{align-items:end}label{flex:1;min-width:76px}input,select{width:100%;display:block;margin-top:3px}summary{cursor:pointer;font-weight:bold}pre{white-space:pre-wrap;font:inherit}.tip{color:#345d43;background:#eff5e9;padding:9px;border-radius:8px}footer{margin:22px 0}a{color:inherit}
 main{max-width:660px;padding:14px}header{padding:18px 22px}h1{font-size:34px}nav button{flex:1}
@@ -21,9 +21,18 @@ button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visi
 #grid article div{flex:1;min-width:0;overflow-wrap:anywhere}#grid label{display:flex;align-items:center;gap:8px;min-height:44px;font-size:15px}
 #grid input{width:22px;height:22px;min-height:0;margin:0;accent-color:#17644b}
 #backup .buttons button{flex:1}textarea{width:100%;min-height:110px;font:16px/1.4 inherit;border:1px solid #aebfb4;border-radius:10px;padding:10px;margin:6px 0}
+.field{flex:1 1 140px;font-size:14px}.step{display:flex;gap:4px;margin-top:3px}.step input{flex:1;min-width:0;width:0;text-align:center;margin:0;padding:10px 2px;-moz-appearance:textfield}.step input::-webkit-inner-spin-button{display:none}
+.step button{width:44px;min-height:46px;flex:none;font-size:20px;padding:0}.field select{margin-top:3px}form .field.wide{flex-basis:100%}
+.info{background:#f2f5f3;border-radius:10px;padding:9px 11px;margin:0 0 10px;font-size:14px}.info p{margin:0 0 3px}.up{color:#8a3a08;font-weight:650}.pick .up{color:#8a3a08}
+.row{display:flex;align-items:center;gap:8px;margin:0 0 4px}.row span{flex:1;min-width:0}.row button,.quiet{font-size:14px;padding:6px 10px;min-height:44px}
+.edit{border:1px solid #aebfb4;border-radius:12px;padding:10px;margin:0 0 8px}.edit form{margin:0}.edit .buttons{margin:8px 0 0}.edit .buttons button{flex:1;width:auto}.danger{color:#a32020}
+.panel>button.again{width:100%;margin:0 0 8px}#remind{background:#fff6e5;border:1px solid #e3c88f;border-radius:14px;padding:12px;margin:12px 0}#remind .buttons{margin:8px 0 0}
+.vol{display:grid;grid-template-columns:minmax(0,1fr) 38% 44px;gap:8px;align-items:center;font-size:14px;margin:6px 0}.vol i{display:block;height:10px;border-radius:5px;background:#e3eae5;overflow:hidden}.vol i b{display:block;height:100%;background:#17644b}.vol span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+#science li{margin:0 0 8px}#science ul{padding-left:20px;margin:8px 0}.version{font-size:13px;color:#51665b;text-align:center}
 </style></head><body>
 <main><header><p>McFit · Freies Training</p><h1>Kraftjournal</h1></header>
 <nav><button aria-pressed="true" id="training">Training</button><button aria-pressed="false" id="past">Verlauf</button><button aria-pressed="false" id="choose">Geräte</button></nav>
+<div id="remind" hidden><strong id="remindtext"></strong><div class="buttons"><button id="remindsave" class="save" style="flex:1;width:auto">Jetzt sichern</button><button id="remindlater">Später</button></div></div>
 <section id="list"></section><section id="history" hidden></section>
 <section id="devices" hidden><h2>Geräteauswahl</h2><p>„Im Journal“ bestimmt deine Trainingsliste. „In Göttingen“ merkt vor, was im Studio steht.</p>
 <div class="tools"><input type="search" id="search" placeholder="Gerät suchen" aria-label="Gerät suchen"><select id="filter" aria-label="Ansicht"><option value="all">Alle Geräte</option><option value="journal">Im Journal</option><option value="studio">In Göttingen</option><option value="more">Nur im Studio</option></select></div>
@@ -33,6 +42,13 @@ button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visi
 <div class="buttons"><button id="save" class="savebtn">Sicherung speichern</button><button id="load">Datei einlesen</button></div><input type="file" id="file" accept=".json,.txt,application/json,text/plain" hidden>
 <p>Aus der alten App: Datei „Kraftjournal.txt“ einlesen oder ihren Text hier einfügen. Doppelte Sätze werden übersprungen.</p>
 <textarea id="paste" aria-label="Protokolltext einfügen"></textarea><button id="pasteload">Text übernehmen</button><p id="backupnote" role="status"></p></details>
+<details id="science"><summary>So rechnet die App</summary><ul>
+<li><b>Steigern:</b> Der Hinweis kommt, wenn du an einem deiner letzten 3 Trainingstage am Gerät beim aktuellen Gewicht 2 Sätze mit mindestens 12 Wiederholungen geschafft hast. Mehr Gewicht und mehr Wiederholungen wirken in Studien beim Muskelaufbau ähnlich. Die Grenze 12 ist eine praktische Festlegung. <a href="https://pubmed.ncbi.nlm.nih.gov/36199287/" target="_blank" rel="noopener">Plotkin 2022</a>, <a href="https://pubmed.ncbi.nlm.nih.gov/38286426/" target="_blank" rel="noopener">Chaves 2024</a></li>
+<li><b>Reserve:</b> Für Muskelaufbau ist es günstig, nah ans Limit zu gehen. Bis zum völligen Versagen musst du nicht trainieren. Für Kraft zählt eher das Gewicht. <a href="https://doi.org/10.1007/s40279-024-02069-2" target="_blank" rel="noopener">Robinson 2024</a></li>
+<li><b>Wochensätze:</b> Richtwert für Muskelaufbau sind etwa 10 Sätze pro Muskelgruppe und Woche. Mitarbeitende Muskeln zählen als halber Satz. <a href="https://acsm.org/wp-content/uploads/2026/03/Resistance-Training-Position-Stand-infographic.pdf" target="_blank" rel="noopener">ACSM 2026</a>, <a href="https://sportrxiv.org/index.php/server/preprint/view/460" target="_blank" rel="noopener">Pelland</a></li>
+<li><b>Pausen:</b> Mehr als 60 Sekunden zwischen zwei Sätzen am selben Gerät sind leicht im Vorteil. <a href="https://pubmed.ncbi.nlm.nih.gov/39205815/" target="_blank" rel="noopener">Singer 2024</a></li>
+</ul><p>Das sind Durchschnittswerte. Bei Schmerzen nicht steigern.</p></details>
+<p class="version">Version 2</p>
 </main>
 <script>
 const catalog = [["Abduktionsmaschine", null], ["Adduktionsmaschine", null], ["Bankdr\u00fccken", null], ["Bankdr\u00fcckmaschine liegend dual", null], ["Bankdr\u00fcckmaschine sitzend dual", null], ["Bauchmuskelbank", null], ["Bauchmuskelmaschine", null], ["Bauchmuskelmaschine Ab Swing", null], ["Bauchmuskelmaschine Crunch liegend", null], ["Beinbeuger liegend", null], ["Beinbeuger liegend mit Scheiben", null], ["Beinbeuger sitzend", null], ["Beinbeuger stehend", null], ["Beinbeuger stehend mit Polster", null], ["Beinhebestation", null], ["Beinpresse 45\u00b0 Pivot", null], ["Beinpresse 45\u00b0", null], ["Beinpresse liegend", null], ["Beinpresse sitzend", null], ["Beinpresse sitzend dual", null], ["Beinstrecker sitzend", null], ["Beinstrecker mit Scheiben", null], ["Belt Squat", null], ["Bizepsmaschine", null], ["Bizepsmaschine mit Scheiben", null], ["Bizepsmaschine dual", null], ["Bizepsmaschine \u00dcberkopf", null], ["Brustpresse sitzend", null], ["Butterfly Reverse dual", null], ["Butterfly dual", null], ["Butterfly mit Griffen", null], ["Butterfly mit Pads", null], ["Butterfly Reverse mit Griffen", null], ["Crossover Brustmaschine", null], ["Crossover Brustmaschine dual", null], ["Dip-Barren", null], ["Dipmaschine sitzend", null], ["Donkey Calf Wadenmaschine", null], ["Gluteus Kick kniend mit Scheiben", null], ["Gluteus Kick kniend", null], ["Gluteus Kick stehend", null], ["Hackenschmidt Beinpresse", null], ["High Row dual", null], ["H\u00fcftstrecker", null], ["Innere Brustpresse", null], ["Innere Brustpresse liegend dual", null], ["Inverser Beinbeuger", null], ["Kabelzug Bizepscurl \u00fcber Kopf", null], ["Kabelzug Chest Press stehend", null], ["Kabelzug Fliegende Schr\u00e4gbank", null], ["Kabelzug Fliegende stehend", null], ["Kabelzug Reverse Butterfly", null], ["Kabelzug Wood Chop", null], ["Kickmaschine", null], ["Klappsitz Bauchmaschine liegend", null], ["Klappsitz liegend mit Scheiben", null], ["Klappsitz Bauchmaschine sitzend", null], ["Klappsitz sitzend mit Gewichtsblock", null], ["Kniebeugemaschine", null], ["Kreuzheben Doppelgriff dual", null], ["Kreuzheben Drehgriffe dual", null], ["Latzugstation mit Polster", null], ["Low Row dual", null], ["Nackendr\u00fcckmaschine sitzend", null], ["Negativbankdr\u00fccken", null], ["Negativbankdr\u00fccken dual", null], ["Pendelkniebeuge", null], ["Reverse Hyper Extensions", null], ["Roman Chair", null], ["Ruderger\u00e4t T-Bar", null], ["Rudermaschine sitzend dual", null], ["Rudermaschine mit Brustpolster", null], ["Rudermaschine stehend dual", null], ["Ruderzugstation", null], ["Rumpfrotation", null], ["R\u00fcckenstrecker 45\u00b0", null], ["R\u00fcckenstreckermaschine", null], ["R\u00fcckenstrecker mit verstellbarer Fu\u00dfplatte", null], ["R\u00fcckenzugmaschine", null], ["R\u00fcckenzugmaschine dual", null], ["Schienengef\u00fchrte Gluteusmaschine", null], ["Schr\u00e4gbankdr\u00fccken", null], ["Schr\u00e4gbankdr\u00fcckmaschine dual", null], ["Schr\u00e4gbankmaschine sitzend", null], ["Schulterdr\u00fccken dual", null], ["Schulterpressmaschine", null], ["Scott Curler sitzend", null], ["Seitheben dual ohne Armpolster", null], ["Seitheben ohne Armpolster", null], ["Sissy Squat", null], ["Squats Multipresse", null], ["Abduktion stehend", null], ["Trizeps Dip sitzend dual", null], ["Trizepsmaschine horizontal", null], ["Trizepsmaschine \u00dcberkopf", null], ["Vertikale Beinpresse", null], ["Viking Press", null], ["Wadenmaschine sitzend", null], ["Wadenmaschine stehend", null], ["Wadenmaschine stehend 55\u00b0", null], ["Wadenpresse sitzend", null], ["\u00dcberzugmaschine", null], ["\u00dcberzugmaschine mit Ellenbogenpolstern", null]];
@@ -143,6 +159,94 @@ catalog.forEach(([name],id)=>{
  exercises[100+id]=[name,[5,68].includes(id)?0:'',[5,68].includes(id)?'kg Zusatzgewicht':'kg'];
  muscles[100+id]=groups[id]||'';
 });
+muscles[192]='Trizeps & Brust';
+const de=n=>Number(n).toLocaleString('de-DE');
+const assisted=i=>unit(i)==='kg Gegengewicht';
+const GOAL=12;
+function sessions(records){
+ const by=new Map();
+ records.forEach(x=>by.set(x.date,[...(by.get(x.date)||[]),x]));
+ return [...by].sort((a,b)=>a[0]<b[0]?-1:1).map(([date,sets])=>({date,sets}));
+}
+const topLoad=(i,sets)=>(assisted(i)?Math.min:Math.max)(...sets.map(x=>x.load));
+function brief(sets){
+ const parts=[];
+ sets.forEach(x=>{const p=parts.at(-1);if(p&&p.load===x.load) p.reps.push(x.reps);else parts.push({load:x.load,reps:[x.reps]})});
+ return parts.map(p=>de(p.load)+' × '+p.reps.join('/')).join(', ');
+}
+function best(i,records){
+ const load=topLoad(i,records);
+ return {load,reps:Math.max(...records.filter(x=>x.load===load).map(x=>x.reps))};
+}
+function advice(i,before){
+ const recent=sessions(before).slice(-3);
+ if(!recent.length) return null;
+ const last=recent.at(-1), load=topLoad(i,last.sets);
+ const ready=recent.filter(s=>s.sets.filter(x=>x.load===load&&x.reps>=GOAL).length>=2).at(-1);
+ if(ready){
+  const what=assisted(i)?'etwas weniger Gegengewicht':load===0?'etwas Zusatzgewicht':'die nächste Gewichtsstufe';
+  return {up:true,text:'↑ Heute '+what+' versuchen. Am '+formatDate(ready.date).slice(0,6)+' hast du 2 Sätze mit mindestens '+GOAL+' Wdh. geschafft.'};
+ }
+ if(last.sets.every(x=>x.rir>=4)) return {text:'Letztes Mal war noch viel Reserve. Geh näher ans Limit, etwa Reserve 0 bis 3.'};
+ return {text:'Ziel: 2 Sätze mit '+GOAL+' Wdh. bei '+de(load)+' '+unit(i)+', danach steigern.'};
+}
+function weightStep(i,records){
+ const loads=[...new Set(records.map(x=>x.load))].sort((a,b)=>a-b);
+ const gaps=loads.slice(1).map((x,n)=>Math.round((x-loads[n])*100)/100).filter(x=>x>=.5);
+ return Math.min(unit(i).startsWith('Scheiben')?1:5,...gaps);
+}
+function setForm(i,values,records,label){
+ const form=document.createElement('form');
+ form.innerHTML='<div class="field"><span>Gewicht</span><div class="step"><button type="button" aria-label="Weniger Gewicht">−</button><input name="load" aria-label="Gewicht" inputmode="decimal" required pattern="[0-9]+([.,][0-9]+)?"><button type="button" aria-label="Mehr Gewicht">+</button></div></div>'+
+  '<div class="field"><span>Wdh.</span><div class="step"><button type="button" aria-label="Weniger Wiederholungen">−</button><input name="reps" aria-label="Wiederholungen" type="number" inputmode="numeric" min="1" required><button type="button" aria-label="Mehr Wiederholungen">+</button></div></div>'+
+  '<label class="field wide">Reserve<select name="rir">'+[0,1,2,3,4,5].map(n=>'<option>'+n+'</option>').join('')+'</select></label><button class="save">'+label+'</button>';
+ const {load,reps,rir}=form.elements;
+ load.value=String(values.load).replace('.',',');
+ reps.value=values.reps??'';
+ rir.value=values.rir;
+ const [less,more,fewer,extra]=form.querySelectorAll('.step button');
+ const step=weightStep(i,records);
+ const shift=d=>{const n=Number(load.value.replace(',','.'))||0;load.value=String(Math.max(0,Math.round((n+d)*100)/100)).replace('.',',')};
+ less.onclick=()=>shift(-step);
+ more.onclick=()=>shift(step);
+ const count=d=>{reps.value=reps.value===''?(values.hint??10):Math.max(1,Number(reps.value)+d)};
+ fewer.onclick=()=>count(-1);
+ extra.onclick=()=>count(1);
+ form.values=()=>({load:Number(load.value.replace(',','.')),reps:Number(reps.value),rir:Number(rir.value)});
+ return form;
+}
+// One saved set with an inline editor; position plus content identify the record.
+function setRow(text,x,index,done){
+ const row=document.createElement('div');
+ row.className='row';
+ const edit=Object.assign(document.createElement('button'),{textContent:'Ändern'});
+ edit.setAttribute('aria-label','Ändern: '+text);
+ row.append(Object.assign(document.createElement('span'),{textContent:text}),edit);
+ const same=l=>l[index]&&JSON.stringify(l[index])===JSON.stringify(x);
+ edit.onclick=()=>{
+  const box=document.createElement('div');
+  box.className='edit';
+  const form=setForm(x.i,x,read().filter(y=>y.i===x.i),'Änderung speichern');
+  form.onsubmit=e=>{
+   e.preventDefault();
+   const v=form.values();
+   if(Number.isFinite(v.load)&&change(l=>{if(same(l)) l[index]={...x,...v};return l})) done();
+  };
+  const buttons=document.createElement('div');
+  buttons.className='buttons';
+  const cancel=Object.assign(document.createElement('button'),{textContent:'Abbrechen'});
+  const remove=Object.assign(document.createElement('button'),{textContent:'Löschen',className:'danger'});
+  cancel.onclick=()=>box.replaceWith(row);
+  remove.onclick=()=>{
+   if(!remove.dataset.sure){remove.dataset.sure='1';remove.textContent='Wirklich löschen?';return}
+   if(change(l=>{if(same(l)) l.splice(index,1);return l})) done();
+  };
+  buttons.append(cancel,remove);
+  box.append(Object.assign(document.createElement('p'),{textContent:text}),form,buttons);
+  row.replaceWith(box);
+ };
+ return row;
+}
 let activeExercises=original;
 let day;
 function showList(){
@@ -156,26 +260,32 @@ function showList(){
   const pick = card.querySelector('button');
   const panel = card.querySelector('.panel');
   function refresh(message=''){
-   const records = read().filter(x=>x.i===i);
+   const all = read();
+   const records = all.filter(x=>x.i===i);
    const sets = records.filter(x=>x.date===day);
+   const before = records.filter(x=>x.date<day);
    const last = records.at(-1);
-   pick.querySelector('small').textContent = sets.length ? '✓ Heute · '+sets.length+(sets.length===1?' Satz':' Sätze') : last ? 'Zuletzt · '+last.load+' '+unit(i)+' × '+last.reps : 'Satz eintragen';
-   pick.querySelector('small').className = sets.length ? 'done' : '';
-   panel.innerHTML = '<div role="status">'+message+'</div><div class="sets"></div><strong>Satz '+(sets.length+1)+' · '+unit(i)+'</strong>'+
-    '<form><label>Gewicht<input name="load" inputmode="decimal" required pattern="[0-9]+([.,][0-9]+)?"></label><label>Wdh.<input name="reps" type="number" inputmode="numeric" min="1" required></label><label>Reserve<select name="rir">'+[0,1,2,3,4,5].map(n=>'<option>'+n+'</option>').join('')+'</select></label><button class="save">Satz speichern</button></form><small>Reserve = Wie viele Wiederholungen wären noch möglich gewesen?</small>';
-   const form = panel.querySelector('form');
-   form.elements.load.value = String(last?.load ?? start).replace('.',',');
-   form.elements.rir.value = last?.rir ?? 2;
-
-   sets.forEach((set,index)=>{
-    const row = document.createElement('p');
-    row.textContent = (index+1)+'. '+describe(set);
-    panel.querySelector('.sets').append(row);
-   });
-   form.onsubmit = event=>{
-    event.preventDefault();
-    const now = new Date();
-    const entry = {i,date:dateOf(now),time:now.toTimeString().slice(0,5),load:Number(form.elements.load.value.replace(',','.')),reps:Number(form.elements.reps.value),rir:Number(form.elements.rir.value)};
+   const previous = sessions(before).at(-1);
+   const tip = advice(i,before);
+   const small = pick.querySelector('small');
+   small.textContent = sets.length ? '✓ Heute · '+sets.length+(sets.length===1?' Satz':' Sätze') : previous ? formatDate(previous.date).slice(0,6)+' · '+brief(previous.sets) : 'Satz eintragen';
+   small.className = sets.length ? 'done' : '';
+   if(!sets.length && tip?.up) small.append(document.createElement('br'),Object.assign(document.createElement('i'),{className:'up',textContent:'↑ Steigern',style:'font-style:normal'}));
+   panel.innerHTML = '<div role="status">'+message+'</div>';
+   if(previous){
+    const info=document.createElement('div');
+    info.className='info';
+    const top=best(i,records);
+    const lines=['Letztes Training ('+formatDate(previous.date).slice(0,6)+'): '+previous.sets.map(x=>de(x.load)+' × '+x.reps+' (R'+x.rir+')').join(', '),'Bestwert: '+de(top.load)+' '+unit(i)+' × '+top.reps];
+    lines.forEach(t=>info.append(Object.assign(document.createElement('p'),{textContent:t})));
+    if(tip) info.append(Object.assign(document.createElement('p'),{textContent:tip.text,className:tip.up?'up':''}));
+    panel.append(info);
+   }
+   let n=0;
+   all.forEach((x,index)=>{if(x.i===i&&x.date===day) panel.append(setRow(++n+'. '+describe(x),x,index,()=>refresh('✓ Geändert')))});
+   const store=v=>{
+    const now=new Date();
+    const entry={i,date:dateOf(now),time:now.toTimeString().slice(0,5),load:v.load,reps:v.reps,rir:v.rir};
     if(!Number.isFinite(entry.load)) return;
     if(change(logs=>logs.concat(entry))){
      if(day!==entry.date) showList();
@@ -183,17 +293,14 @@ function showList(){
     }
    };
    if(sets.length){
-    const undo=document.createElement('button');
-    undo.textContent='Letzten Satz zurücknehmen';
-    undo.onclick=()=>{
-     if(change(logs=>{
-      const index=logs.map(x=>x.i===i && x.date===day).lastIndexOf(true);
-      if(index>=0) logs.splice(index,1);
-      return logs;
-     })) refresh();
-    };
-    panel.append(document.createElement('br'),undo);
+    const again=Object.assign(document.createElement('button'),{className:'again',textContent:'Satz wiederholen: '+de(last.load)+' × '+last.reps+' · Reserve '+last.rir});
+    again.onclick=()=>store(last);
+    panel.append(again);
    }
+   panel.append(Object.assign(document.createElement('strong'),{textContent:'Satz '+(sets.length+1)+' · '+unit(i)}));
+   const form=setForm(i,{load:last?.load??start,rir:last?.rir??2,hint:last?.reps},records,'Satz speichern');
+   form.onsubmit=event=>{event.preventDefault();store(form.values())};
+   panel.append(form,Object.assign(document.createElement('small'),{textContent:'Reserve = Wie viele Wiederholungen wären noch möglich gewesen?'}));
   }
   const move=document.createElement('button');
   move.textContent='Zurück in die Auswahl';
@@ -223,21 +330,53 @@ function showList(){
  });
 
 }
+// [direct, assisting] muscles; assisting ones count half a set
+const work={0:[['Quadrizeps','Gesäß'],[]],1:[['Beinrückseite'],[]],2:[['Brust'],['Trizeps','Schultern']],3:[['Rücken'],['Bizeps']],4:[['Rücken'],['Bizeps','Schultern']],5:[['Quadrizeps'],[]],6:[['Bizeps'],[]],7:[['Adduktoren'],[]],8:[['Abduktoren'],[]],9:[['Rücken'],['Brust']],10:[['Trizeps','Brust'],['Schultern']],11:[['Schultern'],[]],12:[['Unterer Rücken'],['Gesäß','Beinrückseite']],13:[['Bauch'],[]],14:[['Brust'],[]],15:[['Schultern'],['Rücken']],16:[['Waden'],[]]};
+const rules=[[/Donkey|Waden/,16],[/Reverse (Butterfly|dual|mit)/,15],[/Reverse Hyper|Rückenstrecker|Roman/,12],[/Abduktion/,8],[/Adduktion/,7],[/Bauch|Beinhebe|Klappsitz|Crunch/,13],[/Beinbeuger/,1],[/Beinstrecker|Sissy/,5],[/Beinpresse|Squat|Kniebeuge/i,0],[/Überzug/,9],[/Bizeps|Scott/,6],[/Seitheb/,11],[/Butterfly|Fliegende|Crossover/,14],[/Trizepsmaschine/,[['Trizeps'],[]]],[/Trizeps Dip|Dipmaschine|Dip-Barren/,10],[/Schulter|Nackendrück|Viking/,[['Schultern'],['Trizeps']]],[/Bankdrück|Brustpresse|Chest Press|Schrägbank/i,2],[/Rückenzug|Latzug/,3],[/Ruder|Row/,4],[/Gluteus|Hüftstrecker|Kickmaschine/,[['Gesäß'],['Beinrückseite']]],[/Kreuzheben/,[['Gesäß','Beinrückseite','Unterer Rücken'],['Quadrizeps']]],[/Rumpfrotation|Wood Chop/,13]];
+function workOf(i){
+ if(work[i]) return work[i];
+ const hit=rules.find(([re])=>re.test(exercises[i][0]));
+ return hit?(Array.isArray(hit[1])?hit[1]:work[hit[1]]):null;
+}
+function weekly(logs){
+ const from=new Date();
+ from.setDate(from.getDate()-6);
+ const sums=new Map();
+ logs.filter(x=>x.date>=dateOf(from)).forEach(x=>{
+  const w=workOf(x.i);
+  w?.forEach((names,n)=>names.forEach(m=>sums.set(m,(sums.get(m)||0)+(n?.5:1))));
+ });
+ return [...sums].sort((a,b)=>b[1]-a[1]);
+}
+function volumeCard(logs){
+ const card=document.createElement('article');
+ card.append(Object.assign(document.createElement('h2'),{textContent:'Sätze der letzten 7 Tage'}));
+ const rows=weekly(logs);
+ card.append(Object.assign(document.createElement('p'),{textContent:rows.length?'Richtwert für Muskelaufbau: etwa 10 pro Muskelgruppe. Voller Balken = 10 oder mehr.':'In den letzten 7 Tagen sind keine Sätze gespeichert.'}));
+ rows.forEach(([name,n])=>{
+  const row=document.createElement('div');
+  row.className='vol';
+  const bar=document.createElement('i'), fill=document.createElement('b');
+  fill.style.width=Math.min(100,n*10)+'%';
+  bar.append(fill);
+  row.append(Object.assign(document.createElement('span'),{textContent:name}),bar,Object.assign(document.createElement('span'),{textContent:de(n)}));
+  card.append(row);
+ });
+ return card;
+}
 function showHistory(){
  const logs=read();
  historyView.innerHTML='<button>Protokoll herunterladen</button>';
+ const numbered=logs.map((x,index)=>({x,index}));
  if(!logs.length) historyView.innerHTML='<p>Noch keine Sätze gespeichert.</p>';
  const line=x=>exercises[x.i][0]+' · '+describe(x);
+ if(logs.length) historyView.append(volumeCard(logs));
  for(const date of [...new Set(logs.map(x=>x.date))].sort().reverse()){
   const card=document.createElement('article');
   const title=document.createElement('h2');
   title.textContent=formatDate(date);
   card.append(title);
-  for(const entry of logs.filter(x=>x.date===date)){
-   const row=document.createElement('p');
-   row.textContent=line(entry);
-   card.append(row);
-  }
+  for(const {x,index} of numbered.filter(e=>e.x.date===date)) card.append(setRow(line(x),x,index,()=>{showHistory();showList()}));
   historyView.append(card);
  }
  if(logs.length) historyView.querySelector('button').onclick=()=>saveFile('Kraftjournal.txt',logs.map(x=>x.date+' · '+line(x)).join('\n'),'text/plain');
@@ -377,13 +516,30 @@ function importText(text){
  }
  loadStudio();
  if(view!=='list') switchView(view);
+ remind();
  backupNote.textContent='✓ '+added+' neue Sätze übernommen'+(sets.length-added?', '+(sets.length-added)+' waren schon da':'')+'.'+(bad.length?' Nicht erkannt ('+bad.length+'): '+bad.slice(0,3).join(' / '):'');
 }
-document.querySelector('#save').onclick=async()=>{
+const backupKey='kraft-sicherung';
+const backupState=()=>{try{return JSON.parse(localStorage.getItem(backupKey))||{}}catch{return {}}};
+const markBackup=v=>{try{localStorage.setItem(backupKey,JSON.stringify({...backupState(),...v}))}catch{}};
+const daysSince=d=>Math.round((new Date(dateOf(new Date()))-new Date(d))/864e5);
+function remind(){
+ const {date,later}=backupState();
+ const sets=read();
+ const due=date?daysSince(date)>=14&&sets.some(x=>x.date>date):sets.length>=20;
+ document.querySelector('#remind').hidden=!due||(later&&daysSince(later)<3);
+ document.querySelector('#remindtext').textContent=date?'Letzte Sicherung vor '+daysSince(date)+' Tagen':'Noch keine Sicherung gespeichert';
+}
+async function backup(){
  const sets=read();
  const ok=await saveFile('Kraftjournal-Sicherung-'+dateOf(new Date())+'.json',JSON.stringify({app:'kraftjournal',version:1,sets,choice:preferences()}),'application/json');
+ if(ok) markBackup({date:dateOf(new Date()),later:null});
  backupNote.textContent=ok?'Sicherung mit '+sets.length+' Sätzen erstellt.':'Sicherung abgebrochen.';
-};
+ remind();
+}
+document.querySelector('#save').onclick=document.querySelector('#remindsave').onclick=backup;
+document.querySelector('#remindlater').onclick=()=>{markBackup({later:dateOf(new Date())});remind()};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden) remind()});
 const fileInput=document.querySelector('#file');
 document.querySelector('#load').onclick=()=>fileInput.click();
 fileInput.onchange=async()=>{const f=fileInput.files[0];if(f) importText(await f.text());fileInput.value=''};
@@ -391,6 +547,7 @@ document.querySelector('#pasteload').onclick=()=>{const t=document.querySelector
 
 
 loadStudio();
+remind();
 navigator.storage?.persist?.().catch(()=>{});
 if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script></body></html>
